@@ -122,7 +122,7 @@
   </div>
 
   <div class="get">
-    <a class="btn" id="download" href="https://github.com/excursor/relumine/releases/latest/download/Relumine.zip" download>
+    <a class="btn" id="download" href="https://github.com/vigilane-psa/relumine/releases/latest/download/Relumine.zip" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
       <span lang="pl">Pobierz Relumine</span><span lang="en">Download Relumine</span>
     </a>
@@ -217,7 +217,7 @@
   </section>
 
   <footer>
-    <p>© 2026 VIGILANE P.S.A. · <span lang="pl">licencja MIT</span><span lang="en">MIT License</span> · <a href="https://github.com/excursor/relumine" target="_blank" rel="noopener"><span lang="pl">kod źródłowy</span><span lang="en">source code</span></a> · <a href="/dane-spolki/"><span lang="pl">Dane spółki</span><span lang="en">Company details</span></a></p>
+    <p>© 2026 VIGILANE P.S.A. · <span lang="pl">licencja MIT</span><span lang="en">MIT License</span> · <a href="https://github.com/vigilane-psa/relumine" target="_blank" rel="noopener"><span lang="pl">kod źródłowy</span><span lang="en">source code</span></a> · <a href="/dane-spolki/"><span lang="pl">Dane spółki</span><span lang="en">Company details</span></a></p>
     <p><a href="/">← <span lang="pl">Wszystkie aplikacje VIGILANE</span><span lang="en">All VIGILANE apps</span></a></p>
   </footer>
 </div>
@@ -241,7 +241,7 @@
 
     // Najnowsze wydanie: numer, data, rozmiar i SHA-256 pliku. Bez odpowiedzi zostają wartości wpisane wyżej,
     // a przycisk i tak pobiera najnowszy Relumine.zip.
-    fetch('https://api.github.com/repos/excursor/relumine/releases/latest')
+    fetch('https://api.github.com/repos/vigilane-psa/relumine/releases/latest')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (rel) {
         if (!rel || !rel.tag_name) return;

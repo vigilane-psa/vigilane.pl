@@ -2,6 +2,8 @@
 
 Strona VIGILANE P.S.A. z portfolio aplikacji spółki – `index.html`, podstrona `dane-spolki/` (dane rejestrowe wymagane na stronie spółki, odnośnik w stopce) podstrona `relumine/` (pobieranie najnowszego `Relumine.zip` z wydań GitHuba) i `kaskada/prywatnosc/` (polityka prywatności Kaskady – adres podany w Konsoli Play i w aplikacji, od 2.12.2026), bez budowania, po polsku i angielsku (domyślnie po polsku, angielski pod przyciskiem EN).
 
-Hosting: GitHub Pages z gałęzi `main`, domena w pliku `CNAME` (`vigilane.pl`). DNS w OVH: rekordy A domeny na adresy GitHub Pages, `www` jako CNAME na `excursor.github.io` – GitHub przekierowuje www.vigilane.pl na vigilane.pl.
+Hosting: GitHub Pages z gałęzi `main`, domena w pliku `CNAME` (`vigilane.pl`). DNS w OVH: rekordy A domeny na adresy GitHub Pages, `www` jako CNAME na `excursor.github.io` (do zmiany na `vigilane-psa.github.io` po przeniesieniu repozytorium do organizacji) – GitHub przekierowuje www.vigilane.pl na vigilane.pl.
+
+Repozytorium: github.com/vigilane-psa/vigilane.pl (do 6.12.2026 na koncie `excursor`).
 
 Repozytorium jest publiczne – tylko informacje jawne (dane z KRS, opisy aplikacji).

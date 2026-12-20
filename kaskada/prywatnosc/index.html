@@ -58,7 +58,7 @@
 
 <div lang="pl">
   <h1>Polityka prywatności aplikacji Kaskada</h1>
-  <p class="date">Obowiązuje od 6 grudnia 2026 r. (poprzednia wersja: 2 grudnia 2026 r.)</p>
+  <p class="date">Obowiązuje od 20 grudnia 2026 r. (poprzednia wersja: 6 grudnia 2026 r.)</p>
 
   <h2>1. Kto odpowiada za dane</h2>
   <p>Administratorem danych jest VIGILANE prosta spółka akcyjna, Al. Wilanowska 115 lok. 27, 02-765 Warszawa, KRS 0001279778, NIP 5214188162, REGON 546233767. W sprawach prywatności pisz na <a href="mailto:igor.zuber@vigilane.pl">igor.zuber@vigilane.pl</a>.</p>
@@ -78,7 +78,7 @@
     <tr><td>Powiadomienia (dostęp do powiadomień)</td><td>kropki, odtwarzacz muzyki, podgląd wiadomości pod ulubionymi, szybka odpowiedź</td><td>nie – treść jest tylko w pamięci i nie jest zapisywana; odpowiedź wysyła aplikacja, z której przyszło powiadomienie</td></tr>
     <tr><td>Kontakty</td><td>wyszukiwanie kontaktów</td><td>nie</td></tr>
     <tr><td>Kalendarz</td><td>wydarzenia przy zegarze i w widżecie</td><td>nie</td></tr>
-    <tr><td>Przybliżona lokalizacja</td><td>pogoda dla „Mojej lokalizacji”</td><td>tak – tylko przy odświeżaniu pogody, nigdy w tle: współrzędne zaokrąglone do ok. 10 km trafiają przez serwer pogody Kaskady do Open-Meteo, a zaokrąglone do ok. 1 km – do usługi nazw miejscowości w telefonie</td></tr>
+    <tr><td>Przybliżona lokalizacja</td><td>pogoda dla „Mojej lokalizacji”</td><td>tak – tylko przy odświeżaniu pogody, nigdy w tle: współrzędne zaokrąglone do ok. 10 km trafiają przez serwer pogody Kaskady do MET Norway, a zaokrąglone do ok. 1 km – do usługi nazw miejscowości w telefonie</td></tr>
     <tr><td>Dokładna lokalizacja</td><td>Android pokazuje nazwę sieci Wi-Fi tylko z tą zgodą; Kaskada odczytuje wyłącznie nazwę sieci do kontekstów</td><td>nie – położenia Kaskada nie odczytuje</td></tr>
     <tr><td>Uwagi wysłane z „O Kaskadzie” albo z pytania o opinię</td><td>odpowiedź na zgłoszenie i poprawki w Kaskadzie</td><td>tak – tylko gdy sam wyślesz maila ze swojej aplikacji pocztowej; Kaskada dopisuje do niego wersję Kaskady, model telefonu, wersję Androida i język</td></tr>
     <tr><td>Urządzenia w pobliżu (Bluetooth)</td><td>wykrywanie auta w trybie auta, bateria słuchawek</td><td>nie</td></tr>
@@ -88,11 +88,11 @@
 
   <h2>4. Komu przekazujemy dane</h2>
   <ul>
-    <li><strong>Cloudflare</strong> (cloudflare.com), na którego platformie działa serwer pogody Kaskady. Serwer przekazuje zapytanie o prognozę albo o nazwę miejscowości do Open-Meteo i do godziny przechowuje odpowiedź dla danego miejsca, żeby inne telefony z tej okolicy dostały ją bez kolejnego zapytania. Cloudflare widzi adres IP telefonu; nie zapisujemy go. Cloudflare przetwarza dane w naszym imieniu, zgodnie ze swoją umową powierzenia przetwarzania danych.</li>
-    <li><strong>Open-Meteo</strong> (open-meteo.com), dostawca prognoz. Od serwera pogody Kaskady dostaje zaokrąglone współrzędne albo nazwę szukanej miejscowości – bez adresu IP telefonu.</li>
+    <li><strong>Cloudflare</strong> (cloudflare.com), na którego platformie działa serwer pogody Kaskady. Serwer przekazuje zapytanie o prognozę do MET Norway i do dwóch godzin przechowuje odpowiedź dla danego miejsca, żeby inne telefony z tej okolicy dostały ją bez kolejnego zapytania. Cloudflare widzi adres IP telefonu; nie zapisujemy go. Cloudflare przetwarza dane w naszym imieniu, zgodnie ze swoją umową powierzenia przetwarzania danych.</li>
+    <li><strong>MET Norway</strong> (Norweski Instytut Meteorologiczny, met.no), dostawca prognoz. Od serwera pogody Kaskady dostaje tylko zaokrąglone współrzędne – bez adresu IP telefonu.</li>
     <li><strong>Narodowy Bank Polski</strong> (api.nbp.pl), źródło kursów walut do przeliczeń w wyszukiwarce. Dostaje tylko zapytanie o kursy i adres IP.</li>
     <li><strong>Google.</strong> Google Play obsługuje zakup i jego przywracanie na innym telefonie. Od Google dostajemy dane zamówienia, np. numer, produkt, cenę i kraj; danych karty nie widzimy.</li>
-    <li><strong>Usługa nazw miejscowości w telefonie</strong> (zwykle Google) zamienia zaokrąglone współrzędne na nazwę miejsca.</li>
+    <li><strong>Usługa nazw miejscowości w telefonie</strong> (zwykle Google) zamienia zaokrąglone współrzędne na nazwę miejsca i wyszukuje miejscowość, którą wpiszesz przy wyborze miasta do pogody.</li>
     <li><strong>Wyszukiwanie w Google i w Sklepie Play.</strong> Gdy wybierzesz te opcje w wyszukiwarce Kaskady, otworzy się przeglądarka albo Sklep Play z wpisanym tekstem. Dalej obowiązują zasady Google.</li>
   </ul>
   <p>Dane przetwarzane przez Google podlegają polityce prywatności Google. Nie sprzedajemy danych i nie przekazujemy ich do celów reklamowych.</p>
@@ -115,7 +115,7 @@
   <ul>
     <li>Dane w telefonie – do usunięcia ich w Kaskadzie albo odinstalowania aplikacji.</li>
     <li>Dane zamówień – przez okres wymagany przepisami podatkowymi i o rachunkowości, zwykle 5 lat.</li>
-    <li>Odpowiedzi serwera pogody – do godziny w pamięci podręcznej Cloudflare, bez adresu IP i bez danych telefonu.</li>
+    <li>Odpowiedzi serwera pogody – do dwóch godzin w pamięci podręcznej Cloudflare, bez adresu IP i bez danych telefonu.</li>
     <li>Wiadomości od Ciebie, w tym uwagi – przez czas potrzebny do załatwienia sprawy.</li>
   </ul>
 
@@ -131,7 +131,7 @@
 
 <div lang="en">
   <h1>Kaskada privacy policy</h1>
-  <p class="date">Effective: 6 December 2026 (previous version: 2 December 2026)</p>
+  <p class="date">Effective: 20 December 2026 (previous version: 6 December 2026)</p>
 
   <h2>1. Who is responsible for your data</h2>
   <p>The controller is VIGILANE prosta spółka akcyjna, Al. Wilanowska 115 lok. 27, 02-765 Warsaw, Poland, KRS 0001279778, NIP (tax ID) 5214188162, REGON 546233767. For privacy matters, write to <a href="mailto:igor.zuber@vigilane.pl">igor.zuber@vigilane.pl</a>.</p>
@@ -151,7 +151,7 @@
     <tr><td>Notifications (notification access)</td><td>notification dots, music player, message previews under favorites, quick reply</td><td>no – content is kept only in memory and never saved; a reply is sent by the app the notification came from</td></tr>
     <tr><td>Contacts</td><td>contact search</td><td>no</td></tr>
     <tr><td>Calendar</td><td>events by the clock and in the widget</td><td>no</td></tr>
-    <tr><td>Approximate location</td><td>weather for “My location”</td><td>yes – only when the weather refreshes, never in the background: coordinates rounded to about 10 km go through Kaskada's weather server to Open-Meteo, and coordinates rounded to about 1 km go to the phone's place-name service</td></tr>
+    <tr><td>Approximate location</td><td>weather for “My location”</td><td>yes – only when the weather refreshes, never in the background: coordinates rounded to about 10 km go through Kaskada's weather server to MET Norway, and coordinates rounded to about 1 km go to the phone's place-name service</td></tr>
     <tr><td>Precise location</td><td>Android shows the Wi-Fi network name only with this permission; Kaskada reads only the network name, for contexts</td><td>no – Kaskada does not read your position</td></tr>
     <tr><td>Feedback sent from “About Kaskada” or from the feedback question</td><td>answering you and fixing Kaskada</td><td>yes – only when you send the email yourself from your email app; Kaskada adds the Kaskada version, phone model, Android version and language</td></tr>
     <tr><td>Nearby devices (Bluetooth)</td><td>detecting your car in car mode, headphone battery</td><td>no</td></tr>
@@ -161,11 +161,11 @@
 
   <h2>4. Who receives data</h2>
   <ul>
-    <li><strong>Cloudflare</strong> (cloudflare.com), whose platform runs Kaskada's weather server. The server passes forecast and place-name requests on to Open-Meteo and keeps the answer for a place for up to an hour, so that other phones nearby get it without another request. Cloudflare sees your phone's IP address; we do not store it. Cloudflare processes data on our behalf under its data processing agreement.</li>
-    <li><strong>Open-Meteo</strong> (open-meteo.com), the weather forecast provider. It receives rounded coordinates or the name of the place you search for from Kaskada's weather server – without your phone's IP address.</li>
+    <li><strong>Cloudflare</strong> (cloudflare.com), whose platform runs Kaskada's weather server. The server passes forecast requests on to MET Norway and keeps the answer for a place for up to two hours, so that other phones nearby get it without another request. Cloudflare sees your phone's IP address; we do not store it. Cloudflare processes data on our behalf under its data processing agreement.</li>
+    <li><strong>MET Norway</strong> (the Norwegian Meteorological Institute, met.no), the weather forecast provider. It receives only rounded coordinates from Kaskada's weather server – without your phone's IP address.</li>
     <li><strong>Narodowy Bank Polski</strong> (api.nbp.pl), the source of exchange rates for conversions in search. It receives only the rate request and your IP address.</li>
     <li><strong>Google.</strong> Google Play handles the purchase and restores it on another phone. Google gives us order data, such as the order number, product, price and country; we never see card details.</li>
-    <li><strong>The phone's place-name service</strong> (usually Google) turns rounded coordinates into a place name.</li>
+    <li><strong>The phone's place-name service</strong> (usually Google) turns rounded coordinates into a place name and looks up the town you type when choosing a place for the weather.</li>
     <li><strong>Search on Google and Google Play.</strong> If you pick these options in Kaskada's search, your browser or Google Play opens with the text you typed. Google's terms apply from there.</li>
   </ul>
   <p>Data processed by Google is covered by Google's privacy policy. We do not sell data or pass it on for advertising.</p>
@@ -188,7 +188,7 @@
   <ul>
     <li>Data on your phone – until you delete it in Kaskada or uninstall the app.</li>
     <li>Order data – for the period required by tax and accounting law, usually 5 years.</li>
-    <li>Weather server answers – up to an hour in Cloudflare's cache, with no IP address and no phone data.</li>
+    <li>Weather server answers – up to two hours in Cloudflare's cache, with no IP address and no phone data.</li>
     <li>Your messages, including feedback – as long as needed to handle your matter.</li>
   </ul>
 

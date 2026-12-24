@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scintra – diagnostyka auta OBD2 na Androida, błędy po ludzku</title>
+<meta name="description" content="Scintra czyta błędy auta przez adapter OBD2 i mówi po ludzku, co znaczą i czy możesz jechać dalej. Odczyt błędów za darmo, raport przed zakupem auta w wersji Pro.">
+<meta property="og:title" content="Kontrolka silnika świeci. Możesz jechać dalej?">
+<meta property="og:description" content="Scintra odczyta błędy z auta i powie po ludzku, co z nimi zrobić. Aplikacja na Androida.">
+<meta property="og:image" content="https://vigilane.pl/scintra/img/og.jpg">
+<meta property="og:url" content="https://vigilane.pl/scintra/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://vigilane.pl/scintra/">
+<link rel="icon" href="img/scintra.png">
+<link rel="preload" href="fonts/geist-semibold.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Scintra","operatingSystem":"Android 8.0+","applicationCategory":"UtilitiesApplication","url":"https://vigilane.pl/scintra/","installUrl":"https://play.google.com/store/apps/details?id=pl.vigilane.obd","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},"publisher":{"@type":"Organization","name":"VIGILANE P.S.A.","url":"https://vigilane.pl/"}}</script>
+<style>
+  @font-face { font-family: Geist; src: url(fonts/geist-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: Geist; src: url(fonts/geist-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: Geist; src: url(fonts/geist-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url(fonts/geistmono-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  :root {
+    --ink: #14213a; --muted: #55617a; --line: #dfe4ec; --bg: #ffffff; --soft: #f3f5f9; --accent: #b45309;
+    --btn: #14213a; --btn-ink: #ffffff;
+    --ok: #14794f; --ok-bg: #dcf3e8; --care: #8a5a00; --care-bg: #fff0c9; --stop: #b3213b; --stop-bg: #fde1e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e8ecf3; --muted: #a3aec0; --line: #2a3750; --bg: #0e1626; --soft: #162136; --accent: #f0a443;
+      --btn: #f0a443; --btn-ink: #14213a;
+      --ok: #7fe0b4; --ok-bg: #123b2c; --care: #ffd479; --care-bg: #43340f; --stop: #ffa3b1; --stop-bg: #4a1824;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 400 18px/1.6 Geist, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--accent); }
+  img { max-width: 100%; height: auto; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  body [lang="en"] { display: none; }
+  html.en body [lang="pl"] { display: none; }
+  html.en body [lang="en"] { display: revert; }
+  .vh { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 0; }
+  .crumbs { font-size: 15px; color: var(--muted); }
+  .crumbs a { text-decoration: none; }
+  .mark { font-weight: 600; letter-spacing: .24em; color: var(--accent); }
+  .langs { display: flex; gap: 2px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .langs button { font: 600 13px/1 Geist, system-ui, sans-serif; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  :focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; padding: 40px 0 72px; }
+  h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; margin: 0 0 22px; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+  .lead { margin: 0 0 30px; font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 30em; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 16px 26px; border-radius: 12px; background: var(--btn); color: var(--btn-ink); font-weight: 600; font-size: 18px; line-height: 1.2; text-decoration: none; }
+  .btn:hover { filter: brightness(1.15); }
+  .btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .note { margin: 14px 0 0; font-size: 16px; color: var(--muted); max-width: 30em; }
+
+  /* odpowiedź na kod */
+  .reader { position: relative; }
+  .codes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .codes label { font: 600 17px/1 "Geist Mono", ui-monospace, monospace; padding: 12px 14px; border-radius: 8px; background: var(--soft); color: var(--muted); cursor: pointer; }
+  .codes label:hover { color: var(--ink); }
+  #kP0420:checked ~ .codes label[for=kP0420],#kP0299:checked ~ .codes label[for=kP0299],#kP0300:checked ~ .codes label[for=kP0300],#kP0217:checked ~ .codes label[for=kP0217] { background: var(--ink); color: var(--bg); }
+  #kP0420:focus-visible ~ .codes label[for=kP0420],#kP0299:focus-visible ~ .codes label[for=kP0299],#kP0300:focus-visible ~ .codes label[for=kP0300],#kP0217:focus-visible ~ .codes label[for=kP0217] { outline: 3px solid #f59e0b; outline-offset: 3px; }
+  .answers { display: grid; }
+  .ans { grid-area: 1 / 1; visibility: hidden; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--bg); padding-bottom: 22px; }
+  #kP0420:checked ~ .answers #aP0420,#kP0299:checked ~ .answers #aP0299,#kP0300:checked ~ .answers #aP0300,#kP0217:checked ~ .answers #aP0217 { visibility: visible; }
+  .verdict { display: flex; gap: 16px; align-items: flex-start; padding: 22px 24px; }
+  .verdict svg { flex: none; width: 40px; height: 40px; padding: 7px; border-radius: 50%; fill: none; stroke: var(--bg); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+  .verdict b { display: block; font-size: 29px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+  .verdict p { margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: var(--ink); }
+  .ok .verdict { background: var(--ok-bg); } .ok b { color: var(--ok); } .ok svg { background: var(--ok); }
+  .care .verdict { background: var(--care-bg); } .care b { color: var(--care); } .care svg { background: var(--care); }
+  .stop .verdict { background: var(--stop-bg); } .stop b { color: var(--stop); } .stop svg { background: var(--stop); }
+  .ans h3 { margin: 22px 24px 8px; font-size: 19px; line-height: 1.35; font-weight: 600; }
+  .code { font-family: "Geist Mono", ui-monospace, monospace; }
+  .ans > p, .ans ul { margin: 0 24px; font-size: 16px; line-height: 1.55; }
+  .ans .mean { color: var(--muted); }
+  .ans .first { margin-top: 14px; font-weight: 600; }
+  .ans ul { padding-left: 1.1em; color: var(--muted); }
+  .ans li { margin-top: 4px; }
+
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; margin: 0 0 18px; font-weight: 600; letter-spacing: -.028em; text-wrap: balance; }
+  section > p, .txt > p { margin: 0 0 18px; max-width: 34em; color: var(--muted); }
+
+  .buy { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 64px; align-items: center; }
+  .checks { margin: 0 0 22px; padding: 0; list-style: none; }
+  .checks li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .checks b { display: block; font-weight: 600; }
+  .checks span { color: var(--muted); font-size: 16.5px; }
+  .checks b span { color: inherit; font-size: inherit; }
+  .paper { margin: 0; }
+  .paper img { display: block; border: 1px solid var(--line); background: #fff; }
+  html:not(.en) .paper img[lang="en"], html.en .paper img[lang="pl"] { display: none; }
+  figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--muted); }
+
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .plans h3 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.015em; }
+  .plans .price { margin: 2px 0 16px; color: var(--muted); }
+  .plans ul { margin: 0; padding: 0; list-style: none; }
+  .plans li { padding: 11px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 30px; }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; border-radius: 14px; background: #0b0c0f; }
+  html:not(.en) .shots img[lang="en"], html.en .shots img[lang="pl"] { display: none; }
+
+  .steps { margin: 28px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s) "."; font-weight: 600; font-size: 24px; color: var(--accent); }
+  .steps b { display: block; font-weight: 600; font-size: 20px; line-height: 1.3; margin: 2px 0 6px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 16.5px; }
+
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; max-width: 46em; }
+  summary { cursor: pointer; font-weight: 600; font-size: 19px; }
+  details p { margin: 10px 0 0; color: var(--muted); }
+
+  .end { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+  .end h2 { margin-bottom: 24px; }
+  .scan { display: flex; align-items: center; gap: 18px; max-width: 330px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+  .qr { flex: none; width: 132px; height: 132px; border-radius: 8px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 44px; font-size: 15px; color: var(--muted); }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 860px) {
+    .hero, .buy, .plans { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .hero { padding: 16px 0 56px; }
+    section { padding: 56px 0; }
+    .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 26px -24px 0; padding: 0 24px 8px; gap: 14px; }
+    .shots figure { flex: 0 0 62%; scroll-snap-align: center; }
+    .steps { grid-template-columns: 1fr; gap: 24px; }
+    .scan { display: none; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 17px; }
+    .btn { width: 100%; }
+    .codes label { flex: 1 1 0; text-align: center; padding: 13px 4px; font-size: 16px; }
+    .verdict, .ans h3, .ans > p, .ans ul { margin-left: 0; margin-right: 0; padding-left: 18px; padding-right: 18px; }
+    .ans ul { padding-left: 36px; }
+  }
+</style>
+<script>
+  // Domyślnie polski. Angielski: przycisk EN (zapamiętany) albo link vigilane.pl/scintra/?lang=en
+  (function () {
+    var l = null, m = /[?&]lang=(pl|en)\b/.exec(location.search);
+    try { l = localStorage.getItem('lang'); } catch (e) {}
+    if (m) l = m[1];
+    if (l === 'en') { document.documentElement.classList.add('en'); document.documentElement.lang = 'en'; }
+  })();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="crumbs"><a class="mark" href="/">VIGILANE</a> <span aria-hidden="true">/</span> Scintra</div>
+    <div class="langs" role="group" aria-label="Język / Language">
+      <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+  <div class="hero">
+    <div>
+      <h1><span lang="pl">Kontrolka silnika świeci. Możesz jechać dalej?</span><span lang="en">Engine light on. Can you keep driving?</span></h1>
+      <p class="lead"><span lang="pl">Scintra odczyta błędy z Twojego auta i powie po ludzku, co znaczą, jak poważna jest usterka i co sprawdzić najpierw.</span><span lang="en">Scintra reads the faults from your car and tells you in plain words what they mean, how serious they are and what to check first.</span></p>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=pl.vigilane.obd&amp;referrer=utm_source%3Dstrona%26utm_campaign%3Dscintra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2v17.6c0 .8.9 1.3 1.6.8l13.6-8.8c.6-.4.6-1.3 0-1.7L6.600 2.400C5.900 2 5 2.400 5 3.200z"/></svg><span lang="pl">Pobierz z Google Play</span><span lang="en">Get it on Google Play</span></a>
+      <p class="note"><span lang="pl">Odczyt błędów za darmo, bez konta i reklam. Potrzebny jest telefon z Androidem i adapter OBD2.</span><span lang="en">Reading faults is free, with no account and no ads. You need an Android phone and an OBD2 adapter.</span></p>
+    </div>
+
+    <div class="reader" role="group" aria-label="Przykładowe kody błędów / Sample fault codes">
+      <input type="radio" name="kod" id="kP0420" class="vh" checked><input type="radio" name="kod" id="kP0299" class="vh"><input type="radio" name="kod" id="kP0300" class="vh"><input type="radio" name="kod" id="kP0217" class="vh">
+      <div class="codes"><label for="kP0420">P0420</label><label for="kP0299">P0299</label><label for="kP0300">P0300</label><label for="kP0217">P0217</label></div>
+      <div class="answers">
+        <article class="ans ok" id="aP0420">
+          <div class="verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b><span lang="pl">Możesz jechać</span><span lang="en">You can drive</span></b><p><span lang="pl">Usterka nie zagraża silnikowi ani bezpieczeństwu. Napraw przy okazji.</span><span lang="en">The fault does not threaten the engine or safety. Fix it when convenient.</span></p></div></div>
+          <h3><span class="code">P0420</span> <span lang="pl">Sprawność katalizatora poniżej progu – rząd 1</span><span lang="en">Catalyst efficiency below threshold – bank 1</span></h3>
+          <p class="mean"><span lang="pl">Sterownik porównuje sondę lambda przed i za katalizatorem. Za sprawnym katalizatorem sygnał jest spokojny – tutaj „skacze” prawie jak przed nim, więc katalizator słabo oczyszcza spaliny.</span><span lang="en">The control unit compares the O2 sensors upstream and downstream of the catalyst. Downstream of a working catalyst the signal is calm – here it “jumps” almost as much as upstream, so the catalyst is not cleaning the exhaust well.</span></p>
+          <p class="first"><span lang="pl">Od czego zacząć</span><span lang="en">Where to start</span></p>
+          <ul><li><span lang="pl">Najpierw usuń inne błędy silnika (wypadanie zapłonów, mieszanka)</span><span lang="en">Fix other engine faults first (misfires, mixture)</span></li><li><span lang="pl">Sprawdź szczelność wydechu przy sondach</span><span lang="en">Check the exhaust for leaks near the sensors</span></li></ul>
+        </article>
+        <article class="ans care" id="aP0299">
+          <div class="verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5v7M12 17.2v.3"/></svg><div><b><span lang="pl">Jedź ostrożnie</span><span lang="en">Drive with care</span></b><p><span lang="pl">Da się dojechać, ale nie zwlekaj z naprawą – usterka może się pogłębić.</span><span lang="en">You can get to your destination, but do not delay the repair – the fault may get worse.</span></p></div></div>
+          <h3><span class="code">P0299</span> <span lang="pl">Za niskie ciśnienie doładowania (underboost)</span><span lang="en">Boost pressure too low (underboost)</span></h3>
+          <p class="mean"><span lang="pl">Turbosprężarka nie osiąga ciśnienia, którego chce sterownik. Silnik ma wyraźnie mniej mocy, a sterownik może przejść w tryb awaryjny.</span><span lang="en">The turbocharger does not reach the pressure the control unit wants. The engine has noticeably less power, and the control unit may go into limp mode.</span></p>
+          <p class="first"><span lang="pl">Od czego zacząć</span><span lang="en">Where to start</span></p>
+          <ul><li><span lang="pl">Obejrzyj wszystkie węże i opaski od turbo do kolektora – zwłaszcza od spodu</span><span lang="en">Inspect all hoses and clamps from the turbo to the manifold – especially from underneath</span></li><li><span lang="pl">Porównaj doładowanie zadane i rzeczywiste na żywo (ekran „Na żywo”)</span><span lang="en">Compare commanded and actual boost live (“Live” screen)</span></li></ul>
+        </article>
+        <article class="ans care" id="aP0300">
+          <div class="verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5v7M12 17.2v.3"/></svg><div><b><span lang="pl">Jedź ostrożnie</span><span lang="en">Drive with care</span></b><p><span lang="pl">Da się dojechać, ale nie zwlekaj z naprawą – usterka może się pogłębić.</span><span lang="en">You can get to your destination, but do not delay the repair – the fault may get worse.</span></p></div></div>
+          <h3><span class="code">P0300</span> <span lang="pl">Wypadanie zapłonów w różnych cylindrach</span><span lang="en">Misfire in several cylinders</span></h3>
+          <p class="mean"><span lang="pl">Kilka cylindrów pracuje nierówno – raz jeden, raz drugi. Przyczyna jest wtedy zwykle wspólna: paliwo, powietrze albo zapłon.</span><span lang="en">Several cylinders are running unevenly – now one, now another. The cause is then usually a shared one: fuel, air or ignition.</span></p>
+          <p class="first"><span lang="pl">Od czego zacząć</span><span lang="en">Where to start</span></p>
+          <ul><li><span lang="pl">Jeśli kontrolka MIGA – jedź łagodnie i jak najkrócej, bo grozi zniszczenie katalizatora</span><span lang="en">If the light is FLASHING – drive gently and as little as possible, as the catalyst could be destroyed</span></li><li><span lang="pl">Sprawdź świecę zapłonową</span><span lang="en">Check the spark plug</span></li></ul>
+        </article>
+        <article class="ans stop" id="aP0217">
+          <div class="verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg><div><b><span lang="pl">Nie jedź dalej</span><span lang="en">Do not drive on</span></b><p><span lang="pl">Zatrzymaj się w bezpiecznym miejscu. Dalsza jazda grozi poważnym uszkodzeniem.</span><span lang="en">Stop in a safe place. Driving on risks serious damage.</span></p></div></div>
+          <h3><span class="code">P0217</span> <span lang="pl">Przegrzanie silnika</span><span lang="en">Engine overheating</span></h3>
+          <p class="mean"><span lang="pl">Temperatura płynu chłodzącego przekroczyła bezpieczną wartość. Dalsza jazda grozi uszkodzeniem uszczelki pod głowicą, głowicy albo zatarciem silnika.</span><span lang="en">The coolant temperature has exceeded a safe value. Driving on risks damaging the head gasket or the cylinder head, or seizing the engine.</span></p>
+          <p class="first"><span lang="pl">Od czego zacząć</span><span lang="en">Where to start</span></p>
+          <ul><li><span lang="pl">ZATRZYMAJ SIĘ w bezpiecznym miejscu i zgaś silnik</span><span lang="en">STOP in a safe place and switch off the engine</span></li><li><span lang="pl">NIE otwieraj korka zbiornika na gorącym silniku – płyn pod ciśnieniem parzy</span><span lang="en">Do NOT open the coolant tank cap on a hot engine – pressurised coolant can scald you</span></li></ul>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="buy">
+      <div class="txt">
+        <h2><span lang="pl">Kupujesz używane auto? Podłącz się, zanim zapłacisz</span><span lang="en">Buying a used car? Plug in before you pay</span></h2>
+        <p><span lang="pl">Scintra sprawdzi auto przez gniazdo OBD i złoży wynik w raport PDF. Możesz go pokazać sprzedającemu albo wysłać mechanikowi.</span><span lang="en">Scintra checks the car through its OBD port and puts the result in a PDF report. Show it to the seller or send it to your mechanic.</span></p>
+        <ul class="checks">
+          <li><b><span lang="pl">Przebieg w kilku sterownikach</span><span lang="en">Mileage in several control units</span></b><span lang="pl">Jeśli wartości się różnią, licznik mógł być cofnięty albo ktoś wymienił sterownik.</span><span lang="en">If the values differ, the odometer may have been rolled back or a control unit replaced.</span></li>
+          <li><b><span lang="pl">Świeżo skasowane błędy</span><span lang="en">Recently cleared faults</span></b><span lang="pl">Widać, ile kilometrów temu ktoś wyczyścił pamięć, na przykład tuż przed oględzinami.</span><span lang="en">See how many kilometres ago someone wiped the memory, for example just before the viewing.</span></li>
+          <li><b><span lang="pl">Błędy w innych modułach</span><span lang="en">Faults in other modules</span></b><span lang="pl">Skrzynia, ABS, poduszki i zegary, jeśli auto na to pozwala.</span><span lang="en">Gearbox, ABS, airbags and instrument cluster, where the car allows it.</span></li>
+        </ul>
+        <p><span lang="pl">Raport jest częścią Scintra Pro. Płacisz raz, 19,99 zł, i sprawdzasz tyle aut, ile chcesz. Nie zastępuje oględzin w warsztacie, ale podpowie, o co zapytać.</span><span lang="en">The report is part of Scintra Pro. You pay once and check as many cars as you like. It does not replace a garage inspection, but it tells you what to ask about.</span></p>
+      </div>
+      <figure class="paper">
+        <img lang="pl" src="img/raport-pl.webp" alt="Pierwsza strona raportu PDF ze Scintry" width="900" height="1273" loading="lazy">
+        <img lang="en" src="img/raport-en.webp" alt="First page of a Scintra PDF report" width="900" height="1273" loading="lazy">
+        <figcaption><span lang="pl">Przykładowy raport z auta demonstracyjnego.</span><span lang="en">Sample report from the demo car.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span lang="pl">Co jest za darmo, a co w Pro</span><span lang="en">What's free and what's in Pro</span></h2>
+    <div class="plans">
+      <div>
+        <h3><span lang="pl">Za darmo</span><span lang="en">Free</span></h3>
+        <p class="price"><span lang="pl">Bez limitu czasu</span><span lang="en">No time limit</span></p>
+        <ul>
+          <li><span lang="pl">Odczyt błędów z wyjaśnieniem ponad 540 kodów, w 15 językach</span><span lang="en">Fault reading with over 540 codes explained, in 15 languages</span></li>
+          <li><span lang="pl">Historia błędów: kiedy pojawił się pierwszy raz i czy wrócił</span><span lang="en">Fault history: when a fault first appeared and whether it came back</span></li>
+          <li><span lang="pl">Parametry na żywo, wykresy i zapis do CSV</span><span lang="en">Live data, charts and CSV recording</span></li>
+          <li><span lang="pl">Test akumulatora i ładowania</span><span lang="en">Battery and charging test</span></li>
+          <li><span lang="pl">Strażnik: powiadomienie o przegrzaniu, braku ładowania albo nowym błędzie</span><span lang="en">Guard: a notification when the engine overheats, charging fails or a new fault appears</span></li>
+          <li><span lang="pl">Przypomnienia serwisowe i prędkość na szybie (HUD)</span><span lang="en">Service reminders and speed on the windscreen (HUD)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Scintra Pro</h3>
+        <p class="price"><span lang="pl">19,99 zł, płacisz raz, bez abonamentu</span><span lang="en">One-time purchase, no subscription. Google Play shows the price for your country</span></p>
+        <ul>
+          <li><span lang="pl">Kasowanie błędów i zgaszenie kontrolki silnika</span><span lang="en">Clearing faults and turning off the engine light</span></li>
+          <li><span lang="pl">Raport PDF przed zakupem auta</span><span lang="en">Pre-purchase PDF report</span></li>
+          <li><span lang="pl">Pamięć błędów innych modułów: skrzynia, ABS, poduszki, zegary</span><span lang="en">Fault memory of other modules: gearbox, ABS, airbags, instrument cluster</span></li>
+          <li><span lang="pl">Parametry producenta dla 86 marek i modeli, np. sadza w filtrze DPF</span><span lang="en">Manufacturer parameters for 86 makes and models, e.g. DPF soot level</span></li>
+          <li><span lang="pl">Pilnowanie filtra DPF: powiadomienie, gdy trwa wypalanie</span><span lang="en">DPF watch: a notification while the filter is regenerating</span></li>
+          <li><span lang="pl">Odkrywanie ukrytych parametrów Twojego auta</span><span lang="en">Discovering hidden parameters on your own car</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span lang="pl">Tak wygląda w telefonie</span><span lang="en">On your phone</span></h2>
+    <div class="shots"><figure><img lang="pl" src="img/2_kod-pl.webp" alt="Co znaczy błąd i jaka jest jego historia" width="540" height="960" loading="lazy"><img lang="en" src="img/2_kod-en.webp" alt="What a fault means and its history" width="540" height="960" loading="lazy"><figcaption><span lang="pl">Co znaczy błąd i jaka jest jego historia</span><span lang="en">What a fault means and its history</span></figcaption></figure><figure><img lang="pl" src="img/3_na_zywo-pl.webp" alt="Parametry na żywo" width="540" height="960" loading="lazy"><img lang="en" src="img/3_na_zywo-en.webp" alt="Live data" width="540" height="960" loading="lazy"><figcaption><span lang="pl">Parametry na żywo</span><span lang="en">Live data</span></figcaption></figure><figure><img lang="pl" src="img/6_akumulator-pl.webp" alt="Test akumulatora i ładowania" width="540" height="960" loading="lazy"><img lang="en" src="img/6_akumulator-en.webp" alt="Battery and charging test" width="540" height="960" loading="lazy"><figcaption><span lang="pl">Test akumulatora i ładowania</span><span lang="en">Battery and charging test</span></figcaption></figure><figure><img lang="pl" src="img/7_straznik-pl.webp" alt="Strażnik w czasie jazdy" width="540" height="960" loading="lazy"><img lang="en" src="img/7_straznik-en.webp" alt="Guard while driving" width="540" height="960" loading="lazy"><figcaption><span lang="pl">Strażnik w czasie jazdy</span><span lang="en">Guard while driving</span></figcaption></figure></div>
+  </section>
+
+  <section>
+    <h2><span lang="pl">Jak zacząć</span><span lang="en">Getting started</span></h2>
+    <ol class="steps">
+      <li><b><span lang="pl">Wepnij adapter OBD2</span><span lang="en">Plug in an OBD2 adapter</span></b><p><span lang="pl">Gniazdo jest zwykle pod kierownicą. Pasują adaptery zgodne z ELM327, np. Vgate iCar, vLinker, OBDLink albo Veepeak.</span><span lang="en">The port is usually under the steering wheel. ELM327-compatible adapters work, such as Vgate iCar, vLinker, OBDLink or Veepeak.</span></p></li>
+      <li><b><span lang="pl">Włącz zapłon</span><span lang="en">Turn on the ignition</span></b><p><span lang="pl">Silnik nie musi pracować. Do odczytu błędów wystarczy sam zapłon.</span><span lang="en">The engine doesn't have to run. Ignition alone is enough to read faults.</span></p></li>
+      <li><b><span lang="pl">Połącz się w Scintrze</span><span lang="en">Connect in Scintra</span></b><p><span lang="pl">Wybierz adapter z listy i dotknij „Skanuj”. Nie masz jeszcze adaptera? Włącz auto demonstracyjne i zobacz wszystko, także Pro.</span><span lang="en">Pick your adapter and tap “Scan”. No adapter yet? Open the demo car and try everything, Pro included.</span></p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span lang="pl">Pytania</span><span lang="en">Questions</span></h2>
+    <details>
+      <summary><span lang="pl">Czy zadziała z moim autem?</span><span lang="en">Will it work with my car?</span></summary>
+      <p><span lang="pl">Scintra działa z autami, które mają gniazdo OBD2: w Unii Europejskiej benzynowe od 2001 roku i diesle od 2004, w USA wszystkie od 1996. To, ile pokażą inne moduły i parametry producenta, zależy od modelu.</span><span lang="en">Scintra works with cars that have an OBD2 port: in the EU petrol cars from 2001 and diesels from 2004, in the US all cars from 1996. How much the other modules and manufacturer parameters show depends on the model.</span></p>
+    </details>
+    <details>
+      <summary><span lang="pl">Czy tani adapter wystarczy?</span><span lang="en">Is a cheap adapter good enough?</span></summary>
+      <p><span lang="pl">Często tak, ale najtańsze klony potrafią nie obsługiwać części poleceń. Gdy połączenie się nie uda, Scintra powie, co poszło nie tak i co sprawdzić.</span><span lang="en">Often yes, but the cheapest clones may not support every command. If the connection fails, Scintra tells you what went wrong and what to check.</span></p>
+    </details>
+    <details>
+      <summary><span lang="pl">Czy Scintra może coś zepsuć w aucie?</span><span lang="en">Can Scintra break anything in the car?</span></summary>
+      <p><span lang="pl">Scintra tylko odczytuje dane. Jedyna zmiana, jaką może zrobić, to skasowanie błędów, i to dopiero wtedy, gdy sam o to poprosisz. Nie używaj telefonu w czasie jazdy.</span><span lang="en">Scintra only reads data. The one thing it can change is clearing the faults, and only when you ask it to. Don't use your phone while driving.</span></p>
+    </details>
+    <details>
+      <summary><span lang="pl">Co się dzieje z danymi mojego auta?</span><span lang="en">What happens to my car's data?</span></summary>
+      <p><span lang="pl">Zostają w telefonie. Nie ma konta, reklam ani analityki. Raport albo plik wyślesz tylko sam. Szczegóły są w <a href="/scintra/prywatnosc/">polityce prywatności</a>.</span><span lang="en">It stays on your phone. There is no account, no ads and no analytics. Only you can send a report or a file. See the <a href="/scintra/prywatnosc/">privacy policy</a>.</span></p>
+    </details>
+    <details>
+      <summary><span lang="pl">Czy jest wersja na iPhone'a?</span><span lang="en">Is there an iPhone version?</span></summary>
+      <p><span lang="pl">Nie. Scintra działa na telefonach z Androidem 8.0 i nowszym.</span><span lang="en">No. Scintra runs on phones with Android 8.0 or newer.</span></p>
+    </details>
+    <details>
+      <summary><span lang="pl">Coś nie działa. Gdzie napisać?</span><span lang="en">Something doesn't work. Where do I write?</span></summary>
+      <p><span lang="pl">Na <a href="mailto:igor.zuber@vigilane.pl">igor.zuber@vigilane.pl</a>. Najbardziej pomoże dziennik połączenia: w Scintrze otwórz Narzędzia i wybierz „Wyślij dzienniki”.</span><span lang="en">To <a href="mailto:igor.zuber@vigilane.pl">igor.zuber@vigilane.pl</a>. A connection log helps most: in Scintra open Tools and choose “Send logs”.</span></p>
+    </details>
+  </section>
+
+  <section class="end">
+    <div>
+      <h2><span lang="pl">Sprawdź, co mówi Twoje auto</span><span lang="en">Find out what your car is saying</span></h2>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=pl.vigilane.obd&amp;referrer=utm_source%3Dstrona%26utm_campaign%3Dscintra"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.2v17.6c0 .8.9 1.3 1.6.8l13.6-8.8c.6-.4.6-1.3 0-1.7L6.600 2.400C5.900 2 5 2.400 5 3.200z"/></svg><span lang="pl">Pobierz z Google Play</span><span lang="en">Get it on Google Play</span></a>
+    </div>
+    <div class="scan"><svg class="qr" viewBox="0 0 53 53" role="img" aria-label="QR: Google Play" shape-rendering="crispEdges"><rect width="53" height="53" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM12 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM33 4h5v1h-5zM40 4h1v1h-1zM42 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h2v1h-2zM15 5h1v1h-1zM18 5h4v1h-4zM23 5h1v1h-1zM25 5h1v1h-1zM31 5h1v1h-1zM33 5h4v1h-4zM39 5h1v1h-1zM42 5h1v1h-1zM48 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h3v1h-3zM17 6h3v1h-3zM21 6h1v1h-1zM24 6h5v1h-5zM30 6h1v1h-1zM33 6h1v1h-1zM36 6h1v1h-1zM39 6h1v1h-1zM42 6h1v1h-1zM44 6h3v1h-3zM48 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM24 7h4v1h-4zM30 7h1v1h-1zM34 7h1v1h-1zM39 7h2v1h-2zM42 7h1v1h-1zM44 7h3v1h-3zM48 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h2v1h-2zM20 8h11v1h-11zM32 8h2v1h-2zM35 8h6v1h-6zM42 8h1v1h-1zM44 8h3v1h-3zM48 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM19 9h1v1h-1zM21 9h4v1h-4zM28 9h1v1h-1zM30 9h5v1h-5zM42 9h1v1h-1zM48 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h1v1h-1zM40 10h1v1h-1zM42 10h7v1h-7zM12 11h7v1h-7zM20 11h3v1h-3zM24 11h1v1h-1zM28 11h2v1h-2zM32 11h2v1h-2zM35 11h1v1h-1zM39 11h1v1h-1zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h3v1h-3zM13 12h2v1h-2zM17 12h2v1h-2zM21 12h2v1h-2zM24 12h7v1h-7zM32 12h3v1h-3zM38 12h3v1h-3zM42 12h1v1h-1zM45 12h1v1h-1zM47 12h2v1h-2zM6 13h1v1h-1zM8 13h1v1h-1zM12 13h2v1h-2zM15 13h1v1h-1zM18 13h3v1h-3zM22 13h1v1h-1zM28 13h2v1h-2zM33 13h4v1h-4zM40 13h1v1h-1zM44 13h1v1h-1zM46 13h3v1h-3zM4 14h3v1h-3zM8 14h1v1h-1zM10 14h1v1h-1zM18 14h2v1h-2zM23 14h2v1h-2zM27 14h1v1h-1zM31 14h1v1h-1zM33 14h3v1h-3zM38 14h4v1h-4zM45 14h1v1h-1zM47 14h2v1h-2zM5 15h1v1h-1zM7 15h2v1h-2zM13 15h2v1h-2zM16 15h6v1h-6zM23 15h1v1h-1zM25 15h2v1h-2zM29 15h2v1h-2zM35 15h2v1h-2zM45 15h1v1h-1zM47 15h1v1h-1zM7 16h1v1h-1zM9 16h2v1h-2zM12 16h2v1h-2zM16 16h1v1h-1zM18 16h2v1h-2zM22 16h2v1h-2zM26 16h1v1h-1zM28 16h2v1h-2zM33 16h1v1h-1zM35 16h1v1h-1zM45 16h1v1h-1zM48 16h1v1h-1zM5 17h1v1h-1zM7 17h2v1h-2zM11 17h1v1h-1zM16 17h1v1h-1zM20 17h3v1h-3zM24 17h3v1h-3zM28 17h4v1h-4zM35 17h3v1h-3zM41 17h5v1h-5zM47 17h1v1h-1zM8 18h3v1h-3zM16 18h3v1h-3zM23 18h2v1h-2zM27 18h1v1h-1zM29 18h2v1h-2zM35 18h2v1h-2zM39 18h1v1h-1zM41 18h3v1h-3zM46 18h1v1h-1zM4 19h3v1h-3zM8 19h2v1h-2zM11 19h1v1h-1zM13 19h2v1h-2zM19 19h2v1h-2zM23 19h1v1h-1zM26 19h2v1h-2zM29 19h1v1h-1zM31 19h3v1h-3zM36 19h1v1h-1zM38 19h1v1h-1zM40 19h1v1h-1zM44 19h3v1h-3zM48 19h1v1h-1zM5 20h6v1h-6zM12 20h5v1h-5zM27 20h1v1h-1zM29 20h3v1h-3zM34 20h4v1h-4zM40 20h1v1h-1zM43 20h1v1h-1zM45 20h4v1h-4zM6 21h2v1h-2zM11 21h2v1h-2zM15 21h2v1h-2zM18 21h2v1h-2zM22 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM28 21h2v1h-2zM31 21h1v1h-1zM33 21h1v1h-1zM35 21h5v1h-5zM43 21h3v1h-3zM48 21h1v1h-1zM4 22h5v1h-5zM10 22h1v1h-1zM13 22h2v1h-2zM16 22h1v1h-1zM21 22h2v1h-2zM24 22h1v1h-1zM26 22h6v1h-6zM35 22h2v1h-2zM38 22h2v1h-2zM41 22h2v1h-2zM45 22h3v1h-3zM7 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM15 23h2v1h-2zM20 23h1v1h-1zM23 23h3v1h-3zM27 23h1v1h-1zM29 23h4v1h-4zM34 23h1v1h-1zM40 23h1v1h-1zM42 23h1v1h-1zM44 23h1v1h-1zM6 24h11v1h-11zM19 24h1v1h-1zM23 24h7v1h-7zM31 24h3v1h-3zM35 24h1v1h-1zM37 24h10v1h-10zM5 25h2v1h-2zM8 25h1v1h-1zM12 25h1v1h-1zM14 25h5v1h-5zM21 25h1v1h-1zM23 25h2v1h-2zM28 25h2v1h-2zM31 25h4v1h-4zM36 25h1v1h-1zM39 25h2v1h-2zM44 25h5v1h-5zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h2v1h-2zM16 26h3v1h-3zM21 26h1v1h-1zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h2v1h-2zM34 26h2v1h-2zM38 26h1v1h-1zM40 26h1v1h-1zM42 26h1v1h-1zM44 26h2v1h-2zM47 26h2v1h-2zM4 27h2v1h-2zM7 27h2v1h-2zM12 27h1v1h-1zM14 27h1v1h-1zM19 27h3v1h-3zM24 27h1v1h-1zM28 27h2v1h-2zM33 27h2v1h-2zM37 27h1v1h-1zM40 27h1v1h-1zM44 27h2v1h-2zM8 28h5v1h-5zM16 28h3v1h-3zM22 28h9v1h-9zM33 28h1v1h-1zM35 28h1v1h-1zM37 28h1v1h-1zM39 28h7v1h-7zM4 29h3v1h-3zM12 29h1v1h-1zM14 29h2v1h-2zM17 29h2v1h-2zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h2v1h-2zM28 29h3v1h-3zM35 29h3v1h-3zM39 29h3v1h-3zM43 29h1v1h-1zM45 29h1v1h-1zM4 30h4v1h-4zM9 30h3v1h-3zM13 30h1v1h-1zM16 30h2v1h-2zM19 30h2v1h-2zM23 30h3v1h-3zM28 30h4v1h-4zM33 30h2v1h-2zM36 30h1v1h-1zM39 30h2v1h-2zM43 30h1v1h-1zM4 31h1v1h-1zM7 31h1v1h-1zM9 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM17 31h2v1h-2zM20 31h7v1h-7zM28 31h2v1h-2zM31 31h4v1h-4zM36 31h1v1h-1zM38 31h2v1h-2zM42 31h1v1h-1zM44 31h5v1h-5zM5 32h1v1h-1zM7 32h2v1h-2zM10 32h5v1h-5zM20 32h1v1h-1zM23 32h3v1h-3zM29 32h1v1h-1zM31 32h1v1h-1zM33 32h1v1h-1zM35 32h2v1h-2zM39 32h2v1h-2zM43 32h2v1h-2zM46 32h1v1h-1zM48 32h1v1h-1zM4 33h1v1h-1zM6 33h3v1h-3zM11 33h1v1h-1zM13 33h2v1h-2zM19 33h1v1h-1zM21 33h4v1h-4zM27 33h2v1h-2zM31 33h1v1h-1zM33 33h1v1h-1zM36 33h3v1h-3zM40 33h6v1h-6zM48 33h1v1h-1zM5 34h1v1h-1zM9 34h2v1h-2zM12 34h1v1h-1zM15 34h3v1h-3zM19 34h1v1h-1zM23 34h1v1h-1zM25 34h1v1h-1zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h1v1h-1zM35 34h2v1h-2zM38 34h1v1h-1zM40 34h1v1h-1zM43 34h1v1h-1zM45 34h2v1h-2zM6 35h1v1h-1zM8 35h1v1h-1zM17 35h1v1h-1zM19 35h5v1h-5zM26 35h2v1h-2zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM37 35h1v1h-1zM40 35h1v1h-1zM4 36h2v1h-2zM9 36h2v1h-2zM16 36h5v1h-5zM22 36h1v1h-1zM25 36h3v1h-3zM30 36h6v1h-6zM37 36h2v1h-2zM43 36h2v1h-2zM46 36h2v1h-2zM4 37h1v1h-1zM6 37h1v1h-1zM8 37h2v1h-2zM11 37h1v1h-1zM13 37h2v1h-2zM16 37h1v1h-1zM18 37h9v1h-9zM28 37h2v1h-2zM31 37h5v1h-5zM41 37h1v1h-1zM45 37h2v1h-2zM48 37h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM13 38h5v1h-5zM19 38h2v1h-2zM22 38h1v1h-1zM28 38h1v1h-1zM30 38h1v1h-1zM33 38h2v1h-2zM37 38h3v1h-3zM41 38h3v1h-3zM45 38h1v1h-1zM48 38h1v1h-1zM5 39h4v1h-4zM12 39h1v1h-1zM16 39h2v1h-2zM19 39h2v1h-2zM22 39h1v1h-1zM24 39h4v1h-4zM29 39h1v1h-1zM35 39h2v1h-2zM39 39h1v1h-1zM42 39h2v1h-2zM45 39h1v1h-1zM47 39h1v1h-1zM4 40h1v1h-1zM7 40h2v1h-2zM10 40h1v1h-1zM12 40h2v1h-2zM17 40h1v1h-1zM20 40h1v1h-1zM22 40h7v1h-7zM30 40h2v1h-2zM34 40h2v1h-2zM40 40h5v1h-5zM47 40h1v1h-1zM12 41h3v1h-3zM18 41h2v1h-2zM21 41h1v1h-1zM24 41h1v1h-1zM28 41h3v1h-3zM35 41h1v1h-1zM37 41h1v1h-1zM40 41h1v1h-1zM44 41h1v1h-1zM4 42h7v1h-7zM12 42h1v1h-1zM16 42h1v1h-1zM18 42h1v1h-1zM20 42h2v1h-2zM24 42h1v1h-1zM26 42h1v1h-1zM28 42h4v1h-4zM34 42h1v1h-1zM39 42h2v1h-2zM42 42h1v1h-1zM44 42h1v1h-1zM4 43h1v1h-1zM10 43h1v1h-1zM12 43h1v1h-1zM14 43h1v1h-1zM16 43h1v1h-1zM20 43h2v1h-2zM24 43h1v1h-1zM28 43h7v1h-7zM36 43h2v1h-2zM39 43h2v1h-2zM44 43h5v1h-5zM4 44h1v1h-1zM6 44h3v1h-3zM10 44h1v1h-1zM13 44h2v1h-2zM18 44h1v1h-1zM24 44h6v1h-6zM31 44h1v1h-1zM35 44h3v1h-3zM40 44h5v1h-5zM46 44h2v1h-2zM4 45h1v1h-1zM6 45h3v1h-3zM10 45h1v1h-1zM12 45h1v1h-1zM14 45h1v1h-1zM20 45h1v1h-1zM26 45h1v1h-1zM31 45h1v1h-1zM33 45h1v1h-1zM35 45h1v1h-1zM37 45h2v1h-2zM40 45h2v1h-2zM48 45h1v1h-1zM4 46h1v1h-1zM6 46h3v1h-3zM10 46h1v1h-1zM12 46h1v1h-1zM14 46h1v1h-1zM16 46h5v1h-5zM22 46h2v1h-2zM27 46h2v1h-2zM30 46h1v1h-1zM33 46h1v1h-1zM35 46h1v1h-1zM38 46h3v1h-3zM42 46h1v1h-1zM45 46h1v1h-1zM47 46h1v1h-1zM4 47h1v1h-1zM10 47h1v1h-1zM13 47h1v1h-1zM18 47h4v1h-4zM25 47h1v1h-1zM27 47h2v1h-2zM32 47h2v1h-2zM35 47h1v1h-1zM41 47h2v1h-2zM44 47h2v1h-2zM48 47h1v1h-1zM4 48h7v1h-7zM12 48h1v1h-1zM16 48h1v1h-1zM20 48h1v1h-1zM22 48h1v1h-1zM26 48h2v1h-2zM31 48h5v1h-5zM37 48h1v1h-1zM41 48h4v1h-4zM46 48h1v1h-1z"/></svg><span><span lang="pl">Jesteś przy komputerze? Zeskanuj kod telefonem.</span><span lang="en">On a computer? Scan the code with your phone.</span></span></div>
+  </section>
+  </main>
+
+  <footer>
+    <p><a href="/"><span lang="pl">Wszystkie aplikacje VIGILANE</span><span lang="en">All VIGILANE apps</span></a>, <a href="/scintra/prywatnosc/"><span lang="pl">prywatność</span><span lang="en">privacy</span></a>, <a href="/dane-spolki/"><span lang="pl">dane spółki</span><span lang="en">company details</span></a></p>
+    <p>© 2026 VIGILANE P.S.A.</p>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = document.querySelectorAll('.langs button');
+    function set(l, save) {
+      root.classList.toggle('en', l === 'en');
+      root.lang = l;
+      for (var i = 0; i < buttons.length; i++) buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-lang') === l ? 'true' : 'false');
+      if (save) { try { localStorage.setItem('lang', l); } catch (e) {} }
+    }
+    set(root.classList.contains('en') ? 'en' : 'pl', false);
+    for (var i = 0; i < buttons.length; i++) buttons[i].addEventListener('click', function () { set(this.getAttribute('data-lang'), true); });
+  })();
+</script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 Strona VIGILANE P.S.A. z portfolio aplikacji spółki – `index.html`, podstrona `dane-spolki/` (dane rejestrowe wymagane na stronie spółki, odnośnik w stopce) podstrona `relumine/` (pobieranie najnowszego `Relumine.zip` z wydań GitHuba) `kaskada/prywatnosc/` (polityka prywatności Kaskady – adres podany w Konsoli Play i w aplikacji, od 2.12.2026) i `scintra/prywatnosc/` (polityka prywatności Scintry – ten sam adres w Konsoli Play i w „O aplikacji”, od 21.12.2026), bez budowania, po polsku i angielsku (domyślnie po polsku, angielski pod przyciskiem EN).
 
+Mapa witryny: `sitemap.xml` (zgłoszona w Google Search Console, właściwość „Domena” vigilane.pl na igor.zuber@vigilane.pl) i `robots.txt` z odnośnikiem do niej. Nowa podstrona = nowy wpis w `sitemap.xml`; przy zmianie treści strony poprawić jej `lastmod`.
+
 Hosting: GitHub Pages z gałęzi `main`, domena w pliku `CNAME` (`vigilane.pl`). DNS w OVH: rekordy A domeny na adresy GitHub Pages, `www` jako CNAME na `excursor.github.io` (do zmiany na `vigilane-psa.github.io` po przeniesieniu repozytorium do organizacji) – GitHub przekierowuje www.vigilane.pl na vigilane.pl.
 
 Repozytorium: github.com/vigilane-psa/vigilane.pl (do 6.12.2026 na koncie `excursor`).

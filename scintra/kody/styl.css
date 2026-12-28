@@ -1,0 +1,61 @@
+@font-face { font-family: Geist; src: url(/scintra/fonts/geist-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Geist; src: url(/scintra/fonts/geist-medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: Geist; src: url(/scintra/fonts/geist-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(/scintra/fonts/geistmono-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  --ink: #14213a; --muted: #55617a; --line: #dfe4ec; --bg: #ffffff; --soft: #f3f5f9; --accent: #b45309; --btn: #14213a; --btn-ink: #ffffff;
+  --ok: #14794f; --ok-bg: #dcf3e8; --care: #8a5a00; --care-bg: #fff0c9; --stop: #b3213b; --stop-bg: #fde1e5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8ecf3; --muted: #a3aec0; --line: #2a3750; --bg: #0e1626; --soft: #162136; --accent: #f0a443; --btn: #f0a443; --btn-ink: #14213a;
+    --ok: #7fe0b4; --ok-bg: #123b2c; --care: #ffd479; --care-bg: #43340f; --stop: #ffa3b1; --stop-bg: #4a1824;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 18px/1.6 Geist, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+.top { padding: 22px 0; }
+.crumbs { font-size: 15px; color: var(--muted); }
+.crumbs a { text-decoration: none; }
+.mark { font-weight: 600; letter-spacing: .24em; }
+article { padding: 24px 0 48px; }
+h1 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.1; margin: 0 0 26px; font-weight: 600; letter-spacing: -.03em; text-wrap: balance; }
+h1 .code { display: block; font: 600 1.25em/1.1 "Geist Mono", ui-monospace, monospace; letter-spacing: -.02em; margin-bottom: 6px; }
+h2 { font-size: 25px; line-height: 1.2; margin: 38px 0 10px; font-weight: 600; letter-spacing: -.02em; }
+article p { max-width: 40em; margin: 0 0 14px; }
+article > ul, article > ol { max-width: 40em; margin: 0; padding-left: 1.25em; }
+article li { margin: 7px 0; }
+.small { margin-top: 30px !important; font-size: 16px; color: var(--muted); }
+.verdict { display: flex; gap: 16px; align-items: flex-start; padding: 22px 24px; border-radius: 18px; }
+.verdict svg { flex: none; width: 40px; height: 40px; padding: 7px; border-radius: 50%; fill: none; stroke: var(--bg); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.verdict b { display: block; font-size: 27px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+.verdict p { margin: 6px 0 0; font-size: 17px; line-height: 1.45; }
+.ok .verdict { background: var(--ok-bg); } .ok .verdict b { color: var(--ok); } .ok svg { background: var(--ok); }
+.care .verdict { background: var(--care-bg); } .care .verdict b { color: var(--care); } .care svg { background: var(--care); }
+.stop .verdict { background: var(--stop-bg); } .stop .verdict b { color: var(--stop); } .stop svg { background: var(--stop); }
+section { padding: 0 0 48px; }
+section h2 { margin-top: 0; }
+.list { list-style: none; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+.list li { margin: 0; border-top: 1px solid var(--line); }
+.list a { display: flex; padding: 13px 0; color: var(--ink); text-decoration: none; line-height: 1.4; }
+.list a:hover { color: var(--accent); }
+.list b { font: 600 17px/1 "Geist Mono", ui-monospace, monospace; color: var(--accent); flex: none; width: 4.6em; line-height: 1.5; }
+.cta { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; background: var(--soft); border-radius: 18px; padding: 28px; margin-bottom: 56px; }
+.cta h2 { margin: 0 0 8px; }
+.cta p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.cta .note { margin-top: 12px; font-size: 15px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 11px; padding: 15px 22px; border-radius: 12px; background: var(--btn); color: var(--btn-ink); font-weight: 600; font-size: 18px; line-height: 1.2; text-decoration: none; }
+.btn:hover { filter: brightness(1.15); }
+.btn svg { width: 18px; height: 18px; fill: currentColor; }
+footer { border-top: 1px solid var(--line); padding: 24px 0 44px; font-size: 15px; color: var(--muted); }
+footer p { margin: 0 0 6px; }
+@media (max-width: 700px) {
+  body { font-size: 17px; }
+  article { padding-top: 8px; }
+  .cta { grid-template-columns: 1fr; padding: 22px; }
+  .verdict { padding: 18px; }
+}

@@ -9,3 +9,5 @@ Hosting: GitHub Pages z gałęzi `main`, domena w pliku `CNAME` (`vigilane.pl`).
 Repozytorium: github.com/vigilane-psa/vigilane.pl (do 6.12.2026 na koncie `excursor`).
 
 Repozytorium jest publiczne – tylko informacje jawne (dane z KRS, opisy aplikacji).
+
+Logo spółki (od 28.12.2026): napis „› vigilane_” – znak zachęty, nazwa krojem JetBrains Mono SemiBold zamienionym na krzywe i kursor. Na stronie głównej jest wstawione w nagłówek jako SVG: napis w kolorze `--ink`, znak i kursor w kolorze `--accent`, więc samo zmienia się w ciemnym motywie; kursor mruga 4 razy po wejściu na stronę (bez mrugania przy „ogranicz ruch”). Ikonka karty (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png` w katalogu głównym) to „›v_” na granatowym tle – na stronach spółki; strony aplikacji (Scintra, Relumine) mają własne ikonki. Kolory: granat #14213A, bursztyn #F0A443 (na jasnym tle #B45309).

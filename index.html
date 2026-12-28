@@ -11,7 +11,9 @@
 <meta property="og:url" content="https://vigilane.pl/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://vigilane.pl/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213a'/%3E%3Cpath d='M17 18l15 30 15-30' fill='none' stroke='%23f0a443' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   :root {
     --ink: #14213a;
@@ -54,7 +56,14 @@
 
   /* Nagłówek */
   .top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-  .mark { font-weight: 800; letter-spacing: .24em; font-size: 15px; color: var(--accent); text-decoration: none; }
+  .mark { display: inline-flex; color: var(--ink); text-decoration: none; line-height: 0; }
+  .mark .logo { display: block; height: 30px; width: 179px; }
+  @media (max-width: 480px) { .mark .logo { height: 26px; width: 155px; } }
+  .mark:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+  /* Kursor w logo mruga kilka razy po wejściu na stronę, potem świeci na stałe */
+  @keyframes kursor { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+  .mark .kursor { animation: kursor 1.1s steps(1) 4; }
+  @media (prefers-reduced-motion: reduce) { .mark .kursor { animation: none; } }
   .langs { display: flex; gap: 2px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
   .langs button {
     font: 600 13px/1 inherit; font-family: inherit; letter-spacing: .06em; color: var(--muted);
@@ -120,7 +129,7 @@
 <div class="wrap">
 
   <header class="top">
-    <a class="mark" href="/">VIGILANE</a>
+    <a class="mark" href="/" aria-label="VIGILANE"><svg class="logo" viewBox="3.6 15 616.9 103.5" aria-hidden="true" focusable="false"><path d="M5 9 L16 22 L5 35" transform="translate(0 0.00) scale(2.8409)" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M103.6 36.0 85.0 -19.0H96.4L107.7 16.2Q108.7 19.3 109.5 22.35Q110.3 25.4 110.7 27.4Q111.1 25.4 111.75 22.35Q112.4 19.3 113.4 16.2L124.6 -19.0H136.0L117.5 36.0Z M147.6 36.0V26.2H166.7V-9.200000000000003H149.6V-19.0H177.5V26.2H195.2V36.0ZM171.2 -28.5Q167.7 -28.5 165.6 -30.35Q163.5 -32.2 163.5 -35.3Q163.5 -38.5 165.6 -40.35Q167.7 -42.2 171.2 -42.2Q174.7 -42.2 176.79999999999998 -40.35Q178.89999999999998 -38.5 178.89999999999998 -35.3Q178.89999999999998 -32.2 176.79999999999998 -30.35Q174.7 -28.5 171.2 -28.5Z M214.1 54.0V44.7H229.6Q234.1 44.7 236.7 42.2Q239.3 39.7 239.3 35.4V31.3L239.5 22.1Q238.2 27.0 234.35 29.7Q230.5 32.4 224.8 32.4Q216.3 32.4 211.4 26.9Q206.5 21.4 206.5 11.799999999999997V0.6999999999999957Q206.5 -8.800000000000004 211.4 -14.400000000000002Q216.3 -20.0 224.8 -20.0Q230.5 -20.0 234.3 -17.3Q238.1 -14.600000000000001 239.4 -9.700000000000003V-19.0H250.0V35.6Q250.0 44.1 244.55 49.05Q239.1 54.0 229.7 54.0ZM228.3 23.299999999999997Q233.4 23.299999999999997 236.35000000000002 20.15Q239.3 17.0 239.3 11.299999999999997V1.2999999999999972Q239.3 -4.300000000000004 236.35000000000002 -7.450000000000003Q233.4 -10.600000000000001 228.3 -10.600000000000001Q223.0 -10.600000000000001 220.15 -7.600000000000001Q217.3 -4.600000000000001 217.3 0.6000000000000014V12.0Q217.3 17.3 220.15 20.299999999999997Q223.0 23.299999999999997 228.3 23.299999999999997Z M265.6 36.0V26.2H284.7V-9.200000000000003H267.6V-19.0H295.5V26.2H313.2V36.0ZM289.2 -28.5Q285.7 -28.5 283.6 -30.35Q281.5 -32.2 281.5 -35.3Q281.5 -38.5 283.6 -40.35Q285.7 -42.2 289.2 -42.2Q292.7 -42.2 294.79999999999995 -40.35Q296.9 -38.5 296.9 -35.3Q296.9 -32.2 294.79999999999995 -30.35Q292.7 -28.5 289.2 -28.5Z M355.0 36.0Q347.2 36.0 342.54999999999995 31.45Q337.9 26.9 337.9 19.3V-27.200000000000003H319.4V-37.0H348.7V19.099999999999998Q348.7 22.4 350.5 24.299999999999997Q352.3 26.2 355.4 26.2H372.0V36.0Z M400.0 37.0Q391.6 37.0 386.65 32.25Q381.7 27.5 381.7 19.8Q381.7 12.0 387.0 7.25Q392.3 2.5 401.1 2.5H416.3V-1.5Q416.3 -11.0 405.6 -11.0Q400.8 -11.0 397.9 -9.200000000000003Q395.0 -7.400000000000006 394.8 -4.200000000000003H384.2Q384.7 -11.100000000000001 390.4 -15.55Q396.1 -20.0 405.7 -20.0Q415.9 -20.0 421.5 -15.150000000000002Q427.1 -10.300000000000004 427.1 -1.6000000000000014V36.0H416.5V25.7H416.4Q415.7 31.0 411.4 34.0Q407.1 37.0 400.0 37.0ZM403.1 28.1Q409.2 28.1 412.75 25.15Q416.3 22.2 416.3 17.2V10.099999999999998H401.9Q397.6 10.099999999999998 395.05 12.599999999999998Q392.5 15.099999999999998 392.5 19.0Q392.5 23.2 395.3 25.65Q398.1 28.1 403.1 28.1Z M442.9 36.0V-19.0H453.6V-8.5Q454.4 -13.900000000000006 458.25 -16.950000000000003Q462.1 -20.0 468.3 -20.0Q476.5 -20.0 481.4 -14.75Q486.3 -9.5 486.3 -0.6000000000000014V36.0H475.5V1.0Q475.5 -4.700000000000003 472.6 -7.7500000000000036Q469.7 -10.800000000000004 464.7 -10.800000000000004Q459.6 -10.800000000000004 456.65 -7.600000000000005Q453.7 -4.400000000000006 453.7 1.2999999999999972V36.0Z M523.5 37.0Q513.4 37.0 507.29999999999995 31.1Q501.2 25.2 501.2 15.0V2.0Q501.2 -8.200000000000003 507.29999999999995 -14.100000000000001Q513.4 -20.0 523.5 -20.0Q530.3 -20.0 535.3 -17.35Q540.3 -14.700000000000003 543.05 -9.900000000000002Q545.8 -5.100000000000001 545.8 1.2999999999999972V11.2H511.6V15.7Q511.6 21.5 514.8 24.7Q518.0 27.9 523.5 27.9Q528.0 27.9 531.0 26.25Q534.0 24.6 534.6 21.7H545.3Q544.2 28.7 538.25 32.85Q532.3 37.0 523.5 37.0ZM511.6 1.2999999999999972V3.6000000000000014H535.4V1.1999999999999957Q535.4 -4.900000000000006 532.3 -8.200000000000003Q529.2 -11.5 523.5 -11.5Q517.8 -11.5 514.7 -8.150000000000002Q511.6 -4.800000000000004 511.6 1.2999999999999972Z" transform="translate(0 62.50)" fill="currentColor"/><rect class="kursor" x="558.50" y="87.50" width="60.00" height="11.00" fill="var(--accent)"/></svg></a>
     <div class="langs" role="group" aria-label="Język / Language">
       <button type="button" data-lang="pl" aria-pressed="true">PL</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
